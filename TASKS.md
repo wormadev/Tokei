@@ -86,3 +86,8 @@ Needs a decision
 - [x] Codex per-model limits (`additional_rate_limits`), Low Power refresh floor, countdown rounding
 - [x] Screenshots, promo video and GIF refreshed
 - [ ] Check a real Codex reset spend (endpoint from the Codex CLI source, not exercised)
+
+## Decisions (2026-11-28)
+- [x] License: GPL-3.0, copyright holder `wormadev` (LICENSE is the verbatim text; the notice lives in README)
+- Audience is me and a friend: no launch or publicity work for now
+- Codex live verification on a real account: not needed for now

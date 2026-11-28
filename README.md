@@ -75,3 +75,7 @@ Tests: `xcodebuild -project Tokei.xcodeproj -scheme Tokei -derivedDataPath build
 - `scripts/release.sh`: builds the DMG and the signed update feed; `--publish` creates the GitHub release and bumps the [Homebrew cask](https://github.com/wormadev/homebrew-tap)
 
 Endpoint knowledge comes from [CodexBar](https://github.com/steipete/CodexBar) (MIT); no code is copied.
+
+## License
+
+Copyright (C) 2026 wormadev. Tokei is free software under the [GNU General Public License v3.0](LICENSE), with no warranty.
