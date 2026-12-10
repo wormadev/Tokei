@@ -13,10 +13,10 @@ enum Keychain {
     /// Reads a generic password through /usr/bin/security. Claude Code's item trusts that tool,
     /// so this read is silent, while a direct SecItem read from Tokei kept asking again after
     /// Claude Code refreshed its token.
-    static func readViaSecurityTool(service: String) -> ReadResult {
+    static func readViaSecurityTool(service: String, account: String? = nil) -> ReadResult {
         let process = Process()
         process.executableURL = URL(fileURLWithPath: "/usr/bin/security")
-        process.arguments = ["find-generic-password", "-s", service, "-w"]
+        process.arguments = ["find-generic-password", "-s", service] + (account.map { ["-a", $0] } ?? []) + ["-w"]
         let output = Pipe()
         process.standardOutput = output
         process.standardError = FileHandle.nullDevice
