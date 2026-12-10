@@ -39,7 +39,10 @@ struct ClaudeProvider: UsageProvider {
 
     static func readKeychain(userInitiated: Bool) throws -> Credentials? {
         try keychainGate.read(userInitiated: userInitiated, isUnlocked: Keychain.isDefaultUnlocked) {
-            Keychain.readViaSecurityTool(service: keychainService)
+            // Claude Code files its login under the macOS user name. A logged-out item with
+            // another account can sit beside it and would win an account-less lookup.
+            let own = Keychain.readViaSecurityTool(service: keychainService, account: NSUserName())
+            return own == .notFound ? Keychain.readViaSecurityTool(service: keychainService) : own
         }
         .flatMap { try? JSONDecoder().decode(Credentials.self, from: $0) }
         .flatMap { $0.claudeAiOauth == nil ? nil : $0 }
